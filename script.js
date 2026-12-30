@@ -343,10 +343,38 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Contact Form -> Pre-filled mailto draft
+     8. Contact Form -> Ready-to-Send Gmail Compose + Preview + Mailto + Copy
      ------------------------------------------------------------------------ */
+  const RECIPIENT_EMAIL = "f250055@cfd.nu.edu.pk";
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
+  const draftPreview = document.getElementById("draft-preview");
+  const draftSubjectEl = document.getElementById("draft-subject");
+  const draftBodyEl = document.getElementById("draft-body");
+  const draftGmailLink = document.getElementById("draft-gmail-link");
+  const draftMailtoLink = document.getElementById("draft-mailto-link");
+  const draftCopyBtn = document.getElementById("draft-copy-btn");
+  const draftCloseBtn = document.getElementById("draft-close");
+
+  let latestDraftText = "";
+
+  draftCloseBtn?.addEventListener("click", () => {
+    if (draftPreview) draftPreview.hidden = true;
+  });
+
+  draftCopyBtn?.addEventListener("click", async () => {
+    if (!latestDraftText) return;
+    try {
+      await navigator.clipboard.writeText(latestDraftText);
+      draftCopyBtn.textContent = "Copied!";
+      showToast("Email draft copied to clipboard");
+      setTimeout(() => {
+        draftCopyBtn.textContent = "Copy Draft";
+      }, 1800);
+    } catch {
+      showToast("Select and copy the draft text above");
+    }
+  });
 
   contactForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -371,14 +399,33 @@
       return;
     }
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`Hi Ali,\n\n${message}\n\nBest,\n${name}\n(${email})`);
-    window.location.href = `mailto:f250055@cfd.nu.edu.pk?subject=${subject}&body=${body}`;
+    const rawSubject = `Portfolio Inquiry from ${name}`;
+    const rawBody = `Hi Mohammad Ali Abdullah,\n\n${message}\n\nBest regards,\n${name}\nReply-to: ${email}`;
 
+    const encodedSubject = encodeURIComponent(rawSubject);
+    const encodedBody = encodeURIComponent(rawBody);
+
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RECIPIENT_EMAIL)}&su=${encodedSubject}&body=${encodedBody}`;
+    const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+
+    latestDraftText = `To: ${RECIPIENT_EMAIL}\nSubject: ${rawSubject}\n\n${rawBody}`;
+
+    if (draftSubjectEl) draftSubjectEl.textContent = rawSubject;
+    if (draftBodyEl) draftBodyEl.textContent = rawBody;
+    if (draftGmailLink) draftGmailLink.href = gmailUrl;
+    if (draftMailtoLink) draftMailtoLink.href = mailtoUrl;
+    if (draftPreview) draftPreview.hidden = false;
+
+    const popup = window.open(gmailUrl, "_blank");
+    if (popup) {
+      popup.opener = null;
+    }
     if (formStatus) {
-      formStatus.textContent = "Opening your email client with the draft message.";
+      formStatus.textContent = popup
+        ? "Gmail compose opened in a new tab — review and hit Send."
+        : "Your draft is ready below! Click Open in Gmail to send.";
       formStatus.className = "form-status success";
     }
-    showToast("Email draft ready in your mail app");
+    showToast(popup ? "Gmail compose ready to send" : "Email draft prepared below");
   });
 })();

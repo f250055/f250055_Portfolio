@@ -672,12 +672,39 @@
           </div>
 
           <button type="submit" class="btn btn-forest btn-block">
-            Compose Email Draft
+            Compose Ready-to-Send Email
             <span aria-hidden="true">&rarr;</span>
           </button>
           <p class="form-status" id="form-status" role="status" aria-live="polite">
-            Submits directly via your email client to f250055@cfd.nu.edu.pk.
+            Opens a pre-filled Gmail compose tab ready to send to <code>f250055@cfd.nu.edu.pk</code>.
           </p>
+
+          <div class="draft-preview" id="draft-preview" hidden>
+            <div class="draft-preview-head">
+              <span class="mono-label">READY TO SEND</span>
+              <button type="button" class="draft-close" id="draft-close" aria-label="Hide email draft preview">&times;</button>
+            </div>
+            <div class="draft-field">
+              <span class="draft-key">To</span>
+              <span class="draft-val">f250055@cfd.nu.edu.pk</span>
+            </div>
+            <div class="draft-field">
+              <span class="draft-key">Subject</span>
+              <span class="draft-val" id="draft-subject"></span>
+            </div>
+            <pre class="draft-body" id="draft-body"></pre>
+            <div class="draft-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-forest btn-sm" id="draft-gmail-link">
+                Open in Gmail &nearr;
+              </a>
+              <a href="#" class="btn btn-ghost-light btn-sm" id="draft-mailto-link">
+                Mail App
+              </a>
+              <button type="button" class="btn btn-ghost-light btn-sm" id="draft-copy-btn">
+                Copy Draft
+              </button>
+            </div>
+          </div>
         </form>
       </div>
     </section>

@@ -384,6 +384,11 @@ html[data-theme="coal"] .theme-toggle-icon {
   width: 100%;
 }
 
+.btn-sm {
+  padding: 0.56rem 1.05rem;
+  font-size: 0.82rem;
+}
+
 .pill-row {
   display: flex;
   flex-wrap: wrap;
@@ -1457,19 +1462,22 @@ html[data-theme="coal"] .hero-title em {
   border: 1px solid var(--coal-700);
 }
 
+.contact-item .mono-label {
+  display: block;
+  margin-bottom: 0.18rem;
+}
+
 .contact-email-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 0.2rem;
   flex-wrap: wrap;
 }
 
 .contact-link,
 .contact-static {
   display: inline-block;
-  margin-top: 0.2rem;
   font-size: 1.02rem;
   font-weight: 600;
   color: var(--cream-50);
@@ -1550,6 +1558,99 @@ html[data-theme="coal"] .hero-title em {
 
 .form-status.error { color: #E8A69A; }
 .form-status.success { color: var(--forest-400); }
+
+.form-status code {
+  color: var(--cream-100);
+}
+
+/* Ready-to-Send Email Preview Card */
+.draft-preview {
+  margin-top: 0.35rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--coal-900);
+  border: 1px solid var(--forest-600);
+  display: grid;
+  gap: 0.65rem;
+  animation: modalIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draft-preview[hidden] {
+  display: none;
+}
+
+.draft-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.draft-preview-head .mono-label {
+  color: var(--forest-400);
+}
+
+.draft-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--coal-700);
+  background: var(--coal-800);
+  color: var(--cream-100);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.draft-close:hover {
+  border-color: var(--cream-200);
+}
+
+.draft-field {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--coal-700);
+}
+
+.draft-key {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--coal-300);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-top: 0.1rem;
+}
+
+.draft-val {
+  color: var(--cream-50);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.draft-body {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--coal-700);
+  color: var(--cream-100);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-top: 0.2rem;
+}
 
 .site-footer {
   background: var(--coal-950);
