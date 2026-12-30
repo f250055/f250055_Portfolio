@@ -52,7 +52,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Active Section Highlighting & Scroll Reveal
+     3. Active Section Highlighting, Scroll Progress & Scroll Reveal
      ------------------------------------------------------------------------ */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
@@ -65,29 +65,50 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
     );
     reveals.forEach((el) => revealObs.observe(el));
-
-    const navLinks = document.querySelectorAll(".site-nav .nav-link");
-    const sections = document.querySelectorAll("main section[id]");
-    const navObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            navLinks.forEach((lnk) => {
-              lnk.classList.toggle("active", lnk.getAttribute("href") === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px" }
-    );
-    sections.forEach((sec) => navObs.observe(sec));
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link"));
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const progressBar = document.getElementById("scroll-progress");
+
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) {
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    const probe = scrollTop + 180;
+    let activeId = "";
+    for (const sec of sections) {
+      if (sec.offsetTop <= probe) {
+        activeId = sec.id;
+      }
+    }
+    navLinks.forEach((lnk) => {
+      lnk.classList.toggle("active", Boolean(activeId) && lnk.getAttribute("href") === `#${activeId}`);
+    });
+    scrollTicking = false;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
 
   /* ------------------------------------------------------------------------
      4. Daily Goal Tracker — Interactive 30-Day Consistency Wall Preview

@@ -89,6 +89,7 @@ body {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -104,7 +105,24 @@ button, input, textarea {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.86em;
+}
+
+.feature-list code,
+.wall-disclaimer code,
+.project-desc code {
+  padding: 0.12em 0.42em;
+  border-radius: 5px;
+  background: rgba(244, 239, 230, 0.1);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  color: var(--cream-50);
+  margin-inline: 0.08em;
+}
+
+.project-desc code {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--ink-primary);
 }
 
 .container {
@@ -139,6 +157,17 @@ code {
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--forest-800), var(--forest-400));
+  pointer-events: none;
+  transition: width 80ms linear;
 }
 
 .header-inner {
@@ -388,7 +417,7 @@ html[data-theme="coal"] .theme-toggle-icon {
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 4.5rem 0 5.5rem;
+  padding: 3.1rem 0 4rem;
   overflow: hidden;
 }
 
@@ -440,9 +469,9 @@ html[data-theme="coal"] .status-dot {
 }
 
 .hero-title {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.25rem;
   font-family: var(--font-display);
-  font-size: clamp(2.45rem, 4.9vw, 4.1rem);
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
   font-weight: 500;
   line-height: 1.07;
   letter-spacing: -0.03em;
@@ -475,7 +504,7 @@ html[data-theme="coal"] .hero-title em {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-bottom: 2.6rem;
+  margin-bottom: 2rem;
 }
 
 .hero-metrics {
@@ -512,12 +541,12 @@ html[data-theme="coal"] .hero-title em {
 .hero-portrait-wrap {
   position: relative;
   justify-self: center;
-  width: min(100%, 380px);
+  width: min(100%, 352px);
 }
 
 .portrait-backdrop {
   position: absolute;
-  inset: 18px -18px -18px 18px;
+  inset: 16px -16px -16px 16px;
   border-radius: var(--radius-lg);
   background: var(--forest-800);
   border: 1px solid var(--forest-700);
@@ -537,6 +566,7 @@ html[data-theme="coal"] .hero-title em {
 
 .portrait-img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 14%;
@@ -758,17 +788,15 @@ html[data-theme="coal"] .hero-title em {
 }
 
 .pipeline-steps {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
   align-items: center;
-  gap: 0.45rem;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  padding-bottom: 0.2rem;
+  gap: 0.35rem;
 }
 
 .pipe-node {
-  flex: 1 0 auto;
-  padding: 0.55rem 0.65rem;
+  min-width: 0;
+  padding: 0.55rem 0.45rem;
   border-radius: var(--radius-sm);
   background: var(--coal-800);
   border: 1px solid var(--coal-700);
@@ -782,23 +810,25 @@ html[data-theme="coal"] .hero-title em {
 
 .pipe-title {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.71rem;
   font-weight: 600;
   color: var(--cream-50);
-  white-space: nowrap;
+  line-height: 1.25;
 }
 
 .pipe-sub {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   color: var(--forest-200);
+  margin-top: 0.12rem;
 }
 
 .pipe-arrow {
   color: var(--forest-400);
-  font-size: 0.85rem;
-  flex-shrink: 0;
+  font-size: 0.78rem;
+  line-height: 1;
+  text-align: center;
 }
 
 /* 30-day Wall */
@@ -929,7 +959,7 @@ html[data-theme="coal"] .hero-title em {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .filter-btn:hover {
@@ -1800,6 +1830,20 @@ html[data-theme="coal"] .hero-title em {
 
   .wall-grid {
     grid-template-columns: repeat(6, 1fr);
+  }
+
+  .pipeline-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .pipe-arrow {
+    display: none;
+  }
+
+  .hero-portrait-wrap {
+    justify-self: center;
+    margin-inline: auto;
   }
 
   .endpoint-note {

@@ -1,5 +1,11 @@
 # Mohammad Ali Abdullah — Portfolio
 
+[![Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-1B3B2B?style=for-the-badge&logo=githubpages&logoColor=F4EFE6)](https://f250055.github.io/f250055_Portfolio/)
+
+> **Open the live site:** **https://f250055.github.io/f250055_Portfolio/**
+>
+> *(Note: clicking `index.html` inside GitHub's file browser shows the HTML source code. Use the live link above to view the rendered website online, or double-click `index.html` on your computer.)*
+
 A personal portfolio website built with a **Forest Green, Cream, and Coal** palette for **Mohammad Ali Abdullah (`25F-0055`)**, BS Artificial Intelligence undergraduate at **FAST-NUCES (Chiniot-Faisalabad Campus)**.
 
 ## Color Theme
